@@ -270,7 +270,7 @@
       group: "",
       meta: "Sheikh Mehraan - Kashmir",
       tags: ["sheikhmehraann", "sheikhmehraan", "mehraann19"],
-      summary: "Official links for Sheikh Mehraan across GitHub, Telegram, SourceForge, and email.",
+      summary: "Official links for Sheikh Mehraan across GitHub, Telegram, and email.",
       links: ["home"],
       html: [
         "<p>I go by <strong>Sheikh Mehraan</strong>, <code>SheikhMehraan</code>, <code>sheikhmehraann</code>, <code>sheikh mehraann</code>, <code>sheikhmehraan</code>, <code>Mehraann</code>, and <code>mehraann19</code>. These are my real accounts:</p>",
@@ -278,7 +278,6 @@
         "<li>Website: <a href=\"https://sheikhmehraann.github.io/\">sheikhmehraann.github.io</a></li>",
         "<li>GitHub: <a rel=\"me\" href=\"https://github.com/sheikhmehraann\">github.com/sheikhmehraann</a> (<code>@sheikhmehraann</code>)</li>",
         "<li>Telegram: <a rel=\"me\" href=\"https://t.me/mehraann19\">t.me/mehraann19</a> (<code>@mehraann19</code>)</li>",
-        "<li>SourceForge: <a rel=\"me\" href=\"https://sourceforge.net/u/mehraann19/profile/\">sourceforge.net/u/mehraann19</a> (<code>mehraann19</code>)</li>",
         "<li>Email: <a href=\"mailto:mehraann.19@gmail.com\">mehraann.19@gmail.com</a></li>",
         "</ul>"
       ].join("")
