@@ -7,7 +7,7 @@
       id: "home",
       title: "Sheikh Mehraan",
       group: "",
-      meta: "Kashmir - 12 public repos - Updated Nov 27, 2026",
+      meta: "Kashmir - 12 public repos - Updated Nov 28, 2026",
       tags: ["x6871", "mt6895", "mediatek", "android", "littlekernel"],
       summary: "Developer from Kashmir working on MediaTek bootloaders, custom recoveries, Android GKI kernels, and firmware tools around Infinix GT 20 Pro (X6871).",
       links: ["fenrir-x6871", "renkai-x6871", "x6871-recovery-project", "gki-5-10-kernel-builder", "newbies-flasher", "transsion-firmware-toolkit", "transsion-flashable-builder", "onepeek", "ios-emoji-font", "gofile-fast-link-transfer", "winmemorycleaner", "antigravity-jailbreak", "contact"],
@@ -273,7 +273,7 @@
       summary: "Official links for Sheikh Mehraan across GitHub, Telegram, and email.",
       links: ["home"],
       html: [
-        "<p>I go by <strong>Sheikh Mehraan</strong>, <code>SheikhMehraan</code>, <code>sheikhmehraann</code>, <code>sheikh mehraann</code>, <code>sheikhmehraan</code>, <code>Mehraann</code>, and <code>mehraann19</code>. These are my real accounts:</p>",
+        "<p>Reach me on GitHub, Telegram, or email. These are my real accounts:</p>",
         "<ul>",
         "<li>Website: <a href=\"https://sheikhmehraann.github.io/\">sheikhmehraann.github.io</a></li>",
         "<li>GitHub: <a rel=\"me\" href=\"https://github.com/sheikhmehraann\">github.com/sheikhmehraann</a> (<code>@sheikhmehraann</code>)</li>",
