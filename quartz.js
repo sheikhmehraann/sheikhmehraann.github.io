@@ -2,6 +2,22 @@
   var homeHtml = document.getElementById("article-body").innerHTML;
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var PROJECT_ORDER = [
+    "hos-3-fixes-x6871",
+    "x6871-recovery-project",
+    "fenrir-x6871",
+    "renkai-x6871",
+    "gki-5-10-kernel-builder",
+    "newbies-flasher",
+    "transsion-firmware-toolkit",
+    "transsion-flashable-builder",
+    "onepeek",
+    "ios-emoji-font",
+    "gofile-fast-link-transfer",
+    "winmemorycleaner",
+    "antigravity-jailbreak"
+  ];
+
   var NOTES = {
     home: {
       id: "home",
@@ -209,7 +225,7 @@
       links: ["home", "newbies-flasher", "transsion-firmware-toolkit"],
       html: [
         "<p>Cloud (GitHub Actions) and local Python pipeline that unpacks raw Transsion stock firmware packages and rebuilds them into A/B dual-slot recovery-flashable ZIPs using <code>lptools</code> and multi-threaded Zstandard compression, with GoFile and Hugging Face upload helpers.</p>",
-        "<p>For general local/cross-platform recovery ZIP packaging from partition images, see the newer <a class=\"internal\" href=\"#newbies-flasher\" data-note=\"newbies-flasher\">Newbies-Flasher</a>.</p>",
+        "<p>For the newer Rust-based RapidFlasher cloud pipeline, see <a class=\"internal\" href=\"#newbies-flasher\" data-note=\"newbies-flasher\">Newbies-Flasher</a>.</p>",
         "<div class=\"repo-action-row\"><a class=\"repo-btn\" href=\"https://github.com/sheikhmehraann/transsion-flashable-builder\">Open on GitHub</a></div>"
       ].join("")
     },
@@ -305,7 +321,7 @@
       links: ["home"],
       html: [
         "<p>Reach me on GitHub, Telegram, or email. These are my real accounts:</p>",
-        "<ul>",
+        "<ul class=\"contact-list\">",
         "<li>Website: <a href=\"https://sheikhmehraann.github.io/\">sheikhmehraann.github.io</a></li>",
         "<li>GitHub: <a rel=\"me\" href=\"https://github.com/sheikhmehraann\">github.com/sheikhmehraann</a> (<code>@sheikhmehraann</code>)</li>",
         "<li>Telegram: <a rel=\"me\" href=\"https://t.me/mehraann19\">t.me/mehraann19</a> (<code>@mehraann19</code>)</li>",
@@ -341,14 +357,37 @@
     return list;
   }
 
+  function buildPagerHtml(noteId) {
+    var idx = PROJECT_ORDER.indexOf(noteId);
+    if (idx === -1) return "";
+    var prevId = idx > 0 ? PROJECT_ORDER[idx - 1] : null;
+    var nextId = idx < PROJECT_ORDER.length - 1 ? PROJECT_ORDER[idx + 1] : null;
+    var parts = ["<nav class=\"note-pager\" aria-label=\"Project navigation\">"];
+    if (prevId) {
+      parts.push("<a class=\"pager-link prev\" href=\"#" + prevId + "\" data-note=\"" + prevId + "\"><span class=\"pager-dir\">Previous</span><span class=\"pager-title\">" + escapeHtml(NOTES[prevId].title) + "</span></a>");
+    }
+    if (nextId) {
+      parts.push("<a class=\"pager-link next\" href=\"#" + nextId + "\" data-note=\"" + nextId + "\"><span class=\"pager-dir\">Next</span><span class=\"pager-title\">" + escapeHtml(NOTES[nextId].title) + "</span></a>");
+    }
+    parts.push("</nav>");
+    return parts.join("");
+  }
+
   function renderToc() {
     tocListEl.innerHTML = "";
     var headings = bodyEl.querySelectorAll("h2, h3");
-    if (!headings.length) {
+    var visibleHeadings = [];
+    headings.forEach(function (h) {
+      var grp = h.closest(".project-group");
+      if (!grp || !grp.classList.contains("hidden-group")) {
+        visibleHeadings.push(h);
+      }
+    });
+    if (!visibleHeadings.length) {
       tocListEl.innerHTML = "<li style=\"color:var(--gray);font-size:0.84rem;padding-left:0.75rem\">No sections</li>";
       return;
     }
-    headings.forEach(function (h, idx) {
+    visibleHeadings.forEach(function (h, idx) {
       if (!h.id) {
         h.id = "section-" + idx;
       }
@@ -418,6 +457,22 @@
     popoverEl.setAttribute("aria-hidden", "true");
   }
 
+  function applyCategoryFilter(filter) {
+    var tabs = bodyEl.querySelectorAll(".filter-tab");
+    tabs.forEach(function (t) {
+      var isActive = t.getAttribute("data-filter") === filter;
+      t.classList.toggle("active", isActive);
+      t.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+    var groups = bodyEl.querySelectorAll(".project-group");
+    groups.forEach(function (g) {
+      var show = filter === "all" || g.getAttribute("data-group") === filter;
+      g.classList.toggle("hidden-group", !show);
+    });
+    renderToc();
+    updateScrollState();
+  }
+
   function openNote(noteId, pushHash) {
     hidePopover();
     var note = NOTES[noteId] || NOTES.home;
@@ -440,7 +495,7 @@
       return "<li><a class=\"internal tag-link\" href=\"#search\" data-tag=\"" + t + "\">" + t + "</a></li>";
     }).join("");
 
-    bodyEl.innerHTML = note.html;
+    bodyEl.innerHTML = note.html + buildPagerHtml(note.id);
     renderToc();
     renderBacklinks(note.id);
     setActiveExplorer(note.id);
@@ -475,7 +530,7 @@
     popoverEl.innerHTML = "<h4>" + escapeHtml(note.title) + "</h4><p class=\"popover-meta\">" + escapeHtml(note.meta) + "</p><p class=\"popover-summary\">" + escapeHtml(note.summary) + "</p><div class=\"popover-tags\">" + tagsHtml + "</div>";
 
     var rect = linkEl.getBoundingClientRect();
-    var popW = 320;
+    var popW = 326;
     var left = Math.max(12, Math.min(window.innerWidth - popW - 12, rect.left));
     var placeAbove = rect.bottom + 185 > window.innerHeight && rect.top > 195;
     popoverEl.style.left = left + "px";
@@ -504,6 +559,28 @@
   });
 
   document.addEventListener("click", function (ev) {
+    var copyBtn = ev.target.closest("[data-copy-email]");
+    if (copyBtn) {
+      var addr = copyBtn.getAttribute("data-copy-email");
+      var lbl = copyBtn.querySelector(".copy-label");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).catch(function () {});
+      }
+      copyBtn.classList.add("copied");
+      if (lbl) lbl.textContent = "Copied";
+      setTimeout(function () {
+        copyBtn.classList.remove("copied");
+        if (lbl) lbl.textContent = "Copy email";
+      }, 1600);
+      return;
+    }
+
+    var filterBtn = ev.target.closest(".filter-tab[data-filter]");
+    if (filterBtn) {
+      applyCategoryFilter(filterBtn.getAttribute("data-filter"));
+      return;
+    }
+
     var tagLink = ev.target.closest("[data-tag]");
     if (tagLink) {
       ev.preventDefault();
@@ -511,6 +588,7 @@
       openSearch(tagLink.getAttribute("data-tag"));
       return;
     }
+
     var noteLink = ev.target.closest("[data-note]");
     if (noteLink) {
       ev.preventDefault();
@@ -607,9 +685,9 @@
     }
     var plain = note.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     var tagsHtml = note.tags.map(function (t) {
-      return "<span class=\"internal tag-link\" style=\"background:var(--highlight);padding:0.1rem 0.4rem;border-radius:4px;font-size:0.8rem;margin-right:0.3rem;color:var(--secondary)\">#" + escapeHtml(t) + "</span>";
+      return "<span class=\"internal tag-link\" style=\"background:var(--highlight);padding:0.1rem 0.4rem;border-radius:4px;font-size:0.78rem;margin-right:0.3rem;color:var(--secondary);font-family:var(--codeFont)\">#" + escapeHtml(t) + "</span>";
     }).join("");
-    searchPreview.innerHTML = "<h3>" + highlightText(note.title, query) + "</h3><p style=\"color:var(--gray);font-size:0.84rem;margin-bottom:0.6rem\">" + escapeHtml(note.meta) + "</p><div style=\"margin-bottom:0.8rem\">" + tagsHtml + "</div><p>" + highlightText(plain, query) + "</p>";
+    searchPreview.innerHTML = "<h3>" + highlightText(note.title, query) + "</h3><p style=\"color:var(--gray);font-size:0.8rem;font-family:var(--codeFont);margin-bottom:0.6rem\">" + escapeHtml(note.meta) + "</p><div style=\"margin-bottom:0.8rem\">" + tagsHtml + "</div><p>" + highlightText(plain, query) + "</p>";
   }
 
   function runSearch(rawQuery) {
@@ -795,13 +873,13 @@
     function colors() {
       var st = getComputedStyle(document.documentElement);
       return {
-        light: st.getPropertyValue("--light").trim() || "#faf8f8",
+        light: st.getPropertyValue("--light").trim() || "#faf9f7",
         surface: st.getPropertyValue("--surface").trim() || "#ffffff",
-        secondary: st.getPropertyValue("--secondary").trim() || "#284b63",
-        tertiary: st.getPropertyValue("--tertiary").trim() || "#587971",
-        gray: st.getPropertyValue("--gray").trim() || "#727272",
-        lightgray: st.getPropertyValue("--lightgray").trim() || "#e5e5e5",
-        dark: st.getPropertyValue("--dark").trim() || "#2b2b2b"
+        secondary: st.getPropertyValue("--secondary").trim() || "#264a62",
+        tertiary: st.getPropertyValue("--tertiary").trim() || "#4c746b",
+        gray: st.getPropertyValue("--gray").trim() || "#6f6f76",
+        lightgray: st.getPropertyValue("--lightgray").trim() || "#e6e4e0",
+        dark: st.getPropertyValue("--dark").trim() || "#1f1f24"
       };
     }
 
@@ -906,7 +984,8 @@
       var by = y - boxH + 3;
       ctx.fillStyle = c.surface;
       ctx.beginPath();
-      ctx.roundRect(bx, by, boxW, boxH, 4);
+      if (ctx.roundRect) ctx.roundRect(bx, by, boxW, boxH, 4);
+      else ctx.rect(bx, by, boxW, boxH);
       ctx.fill();
       ctx.strokeStyle = c.lightgray;
       ctx.lineWidth = 0.8;
@@ -1114,7 +1193,11 @@
     if (progressEl) {
       progressEl.style.transform = "scaleX(" + pct.toFixed(4) + ")";
     }
-    var headings = bodyEl.querySelectorAll("h2, h3");
+    var headings = [];
+    bodyEl.querySelectorAll("h2, h3").forEach(function (h) {
+      var grp = h.closest(".project-group");
+      if (!grp || !grp.classList.contains("hidden-group")) headings.push(h);
+    });
     var links = tocListEl.querySelectorAll("a");
     var activeIdx = 0;
     for (var i = 0; i < headings.length; i++) {
