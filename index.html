@@ -97,13 +97,14 @@
               <li class="folder open">
                 <button type="button" class="folder-toggle" aria-expanded="true">
                   <svg class="chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                  <span>Bootloader &amp; Kernel</span>
+                  <span>Bootloader, Kernel &amp; ROMs</span>
                 </button>
                 <div class="folder-outer">
                   <ul class="folder-ul">
+                    <li><a href="#hos-3-fixes-x6871" class="explorer-link" data-note="hos-3-fixes-x6871">HOS-3-Fixes-X6871</a></li>
+                    <li><a href="#x6871-recovery-project" class="explorer-link" data-note="x6871-recovery-project">X6871-Recovery-Project</a></li>
                     <li><a href="#fenrir-x6871" class="explorer-link" data-note="fenrir-x6871">Fenrir-X6871</a></li>
                     <li><a href="#renkai-x6871" class="explorer-link" data-note="renkai-x6871">Renkai-X6871</a></li>
-                    <li><a href="#x6871-recovery-project" class="explorer-link" data-note="x6871-recovery-project">X6871-Recovery-Project</a></li>
                     <li><a href="#gki-5-10-kernel-builder" class="explorer-link" data-note="gki-5-10-kernel-builder">gki-5.10-kernel-builder</a></li>
                   </ul>
                 </div>
@@ -151,7 +152,7 @@
             <span>Home</span>
           </nav>
           <h1 class="article-title" id="article-title">Sheikh Mehraan</h1>
-          <p class="content-meta" id="content-meta">Kashmir - 12 public repos - Updated Nov 28, 2026</p>
+          <p class="content-meta" id="content-meta">Kashmir - 13 public repos - Updated Dec 2, 2026</p>
           <ul class="tags" id="article-tags">
             <li><a class="internal tag-link" href="#home" data-tag="x6871">x6871</a></li>
             <li><a class="internal tag-link" href="#home" data-tag="mt6895">mt6895</a></li>
@@ -162,7 +163,7 @@
         </header>
 
         <article class="popover-hint" id="article-body">
-          <p>I'm Sheikh Mehraan, a developer from Kashmir. Most of my time goes into MediaTek bootloaders, custom recoveries, Android kernels, and flashing tools, mainly for the Infinix GT 20 Pro (X6871 / MT6895).</p>
+          <p>I'm Sheikh Mehraan, a developer from Kashmir. Most of my time goes into MediaTek bootloaders, custom recoveries, ROM porting, Android kernels, and flashing tools, mainly for the Infinix GT 20 Pro (X6871 / MT6895).</p>
 
           <div class="callout info">
             <div class="callout-title">
@@ -174,24 +175,25 @@
             </div>
           </div>
 
-          <h2 id="bootloader-kernel-recovery">Bootloader, kernel, and recovery</h2>
+          <h2 id="bootloader-kernel-recovery">Bootloader, kernel, recovery, and ROM porting</h2>
           <ul>
+            <li><a class="internal" href="#hos-3-fixes-x6871" data-note="hos-3-fixes-x6871">HOS-3-Fixes-X6871</a> (<a href="https://github.com/sheikhmehraann/HOS-3-Fixes-X6871">GitHub</a>) - HyperOS 3 (Android 16) porting fixes for Infinix GT 20 Pro (X6871): native ARM64 AIDL HAL bridges, 14-bit backlight and 144Hz patches, optical FOD, Dolby/DTS audio, 45W bypass charging, SELinux Enforcing policy, ART profiles, and DNA staging scripts.</li>
+            <li><a class="internal" href="#x6871-recovery-project" data-note="x6871-recovery-project">X6871-Recovery-Project</a> (<a href="https://github.com/sheikhmehraann/X6871-Recovery-Project">GitHub</a>) - Multi-recovery Android 16 (Linux 6.12 GKI) <code>vendor_boot</code> device tree and GitHub Actions builder for Infinix GT 20 Pro (TWRP, YARP, OrangeFox, AERA, PBRP, SHRP) with Trustonic decryption, touch, haptics, and thermal support.</li>
             <li><a class="internal" href="#fenrir-x6871" data-note="fenrir-x6871">Fenrir-X6871</a> (<a href="https://github.com/sheikhmehraann/Fenrir-X6871">GitHub</a>) - MediaTek LittleKernel (LK) payload injector and AVB/verified boot patcher for the Infinix GT 20 Pro (X6871) on Android 16.</li>
             <li><a class="internal" href="#renkai-x6871" data-note="renkai-x6871">Renkai-X6871</a> (<a href="https://github.com/sheikhmehraann/Renkai-X6871">GitHub</a>) - Patched LittleKernel (<code>lk</code>) and bootloader images for X6871 on XOS 14 and XOS 15 (Android 14 and 15).</li>
-            <li><a class="internal" href="#x6871-recovery-project" data-note="x6871-recovery-project">X6871-Recovery-Project</a> (<a href="https://github.com/sheikhmehraann/X6871-Recovery-Project">GitHub</a>) - Multi-recovery Android 16 (Linux 6.12 GKI) <code>vendor_boot</code> device tree and GitHub Actions builder for Infinix GT 20 Pro (TWRP, YARP, OrangeFox, AERA, PBRP, SHRP) with Trustonic decryption, touch, and haptics patches.</li>
             <li><a class="internal" href="#gki-5-10-kernel-builder" data-note="gki-5-10-kernel-builder">gki-5.10-kernel-builder</a> (<a href="https://github.com/sheikhmehraann/gki-5.10-kernel-builder">GitHub</a>) - GitHub Actions workflow that builds Android GKI 5.10.270 with APatch root and packages an AnyKernel3 zip.</li>
           </ul>
 
           <h2 id="firmware-ota-flashing">Firmware, OTA, and flashing tools</h2>
           <ul>
-            <li><a class="internal" href="#newbies-flasher" data-note="newbies-flasher">Newbies-Flasher</a> (<a href="https://github.com/sheikhmehraann/Newbies-Flasher">GitHub</a>) - Zero-dependency Python GUI and CLI that packages raw, Android sparse, or zstd partition images into recovery-flashable zips on Windows, Linux, macOS, and Termux, with <code>lptools</code> dynamic partition and AVB 2.0 <code>vbmeta</code> support.</li>
+            <li><a class="internal" href="#newbies-flasher" data-note="newbies-flasher">Newbies-Flasher</a> (<a href="https://github.com/sheikhmehraann/Newbies-Flasher">GitHub</a>) - GitHub Actions and Linux builder that packs Android partition archives into recovery-flashable zips using RapidFlasher (static ARM64 Rust <code>update-binary</code>), with AVB 2.0 <code>vbmeta</code> controls and Gofile upload.</li>
             <li><a class="internal" href="#transsion-firmware-toolkit" data-note="transsion-firmware-toolkit">Transsion-Firmware-Toolkit</a> (<a href="https://github.com/sheikhmehraann/Transsion-Firmware-Toolkit">GitHub</a>) - CLI and GitHub Actions scripts for probing, extracting, repacking (<code>.tar.zst</code>), and flashing Transsion (Infinix, Tecno, itel) OTAs.</li>
             <li><a class="internal" href="#transsion-flashable-builder" data-note="transsion-flashable-builder">transsion-flashable-builder</a> (<a href="https://github.com/sheikhmehraann/transsion-flashable-builder">GitHub</a>) - Builds A/B recovery-flashable zips from Transsion stock firmware dumps using <code>lptools</code> and zstd.</li>
           </ul>
 
           <h2 id="android-mods-utilities">Android mods and utilities</h2>
           <ul>
-            <li><a class="internal" href="#onepeek" data-note="onepeek">OnePeek</a> (<a href="https://github.com/sheikhmehraann/OnePeek">GitHub</a>) - Small libxposed (API 102 / LSPosed) module for Google One that queries Play Billing offers and free trials and shows the raw pricing phases.</li>
+            <li><a class="internal" href="#onepeek" data-note="onepeek">OnePeek</a> (<a href="https://github.com/sheikhmehraann/OnePeek">GitHub</a>) - Dual-flavor Xposed module (universal API 82/93 and native libxposed API 102) for Google One with a 231-SKU Play Billing scanner, multi-account binding, conflict/replacement checkout flow, and diagnostics.</li>
             <li><a class="internal" href="#ios-emoji-font" data-note="ios-emoji-font">IOS-Emoji-Font</a> (<a href="https://github.com/sheikhmehraann/IOS-Emoji-Font">GitHub</a>) - Magisk, KernelSU, and APatch module replacing Android system fonts with Apple SF Pro and iOS emoji, with metric patch tools for Indian and RTL writing systems.</li>
             <li><a class="internal" href="#gofile-fast-link-transfer" data-note="gofile-fast-link-transfer">gofile-fast-link-transfer</a> (<a href="https://github.com/sheikhmehraann/gofile-fast-link-transfer">GitHub</a>) - Transfers files from Google Drive, SourceForge, MediaFire, Dropbox, or direct URLs straight to GoFile using multi-connection downloads and <code>curl</code>.</li>
             <li><a class="internal" href="#winmemorycleaner" data-note="winmemorycleaner">WinMemoryCleaner</a> (<a href="https://github.com/sheikhmehraann/WinMemoryCleaner">GitHub</a>) - Modified fork of Igor Mundstein's WinMemoryCleaner with extra Windows tweaks, minimize-to-tray behavior, and a compact settings layout.</li>
@@ -199,7 +201,7 @@
           </ul>
 
           <h2 id="what-i-use">What I use</h2>
-          <p>Python, C, C++, ARM64 assembly, Kotlin, Makefile, Shell, Batch, and C#. Most of the Android work uses LittleKernel, AVB/VBMeta, <code>vendor_boot</code>, <code>lptools</code>, <code>payload.bin</code>, AnyKernel3, TWRP/OrangeFox, Magisk/KernelSU/APatch, LSPosed, and GitHub Actions.</p>
+          <p>Python, Rust, C, C++, ARM64 assembly, Kotlin, Makefile, Shell, Batch, and C#. Most of the Android work uses LittleKernel, AVB/VBMeta, AIDL HALs, SELinux, <code>vendor_boot</code>, <code>lptools</code>, <code>payload.bin</code>, AnyKernel3, TWRP/OrangeFox, Magisk/KernelSU/APatch, LSPosed, and GitHub Actions.</p>
 
           <h2 id="where-to-find-me">Where to find me</h2>
           <ul>
