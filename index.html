@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sheikh Mehraan (sheikhmehraann / sheikhmehraan)</title>
-  <meta name="description" content="Sheikh Mehraan (SheikhMehraan, sheikhmehraann, sheikhmehraan, mehraann19) - developer from Kashmir working on MediaTek bootloaders, Android custom recoveries, GKI kernels, Rust flashing tools, and utilities for Infinix GT 20 Pro (X6871).">
+  <meta name="description" content="Sheikh Mehraan (SheikhMehraan, sheikhmehraann, sheikhmehraan, mehraann19) - developer from Kashmir working on MediaTek bootloaders, bare-metal payloads, Android ROM porting, Rust flashing tools, and utilities for Infinix GT 20 Pro (X6871).">
   <meta name="author" content="Sheikh Mehraan">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://sheikhmehraann.github.io/">
   <link rel="icon" type="image/jpeg" href="https://avatars.githubusercontent.com/u/288636997?v=4&s=64">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Sheikh Mehraan (sheikhmehraann / sheikhmehraan)">
-  <meta property="og:description" content="Developer from Kashmir working on MediaTek bootloaders, custom recoveries, Android kernels, Rust flashing tools, and utilities for Infinix GT 20 Pro (X6871).">
+  <meta property="og:description" content="Developer from Kashmir working on MediaTek bootloaders, bare-metal payloads, Android ROM porting, Rust flashing tools, and utilities for Infinix GT 20 Pro (X6871).">
   <meta property="og:url" content="https://sheikhmehraann.github.io/">
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/288636997?v=4">
   <link rel="me" href="https://github.com/sheikhmehraann">
@@ -44,7 +44,7 @@
         "Mehraann",
         "mehraann19"
       ],
-      "description": "Developer from Kashmir working on low-level Android internals, MediaTek bootloaders, custom recoveries, kernel builds, Rust flashing tools, and utilities for Infinix GT 20 Pro (X6871).",
+      "description": "Developer from Kashmir working on MediaTek bootloaders, bare-metal payloads, Android ROM porting, Rust flashing tools, and utilities for Infinix GT 20 Pro (X6871).",
       "image": "https://avatars.githubusercontent.com/u/288636997?v=4",
       "homeLocation": {
         "@type": "Place",
@@ -106,14 +106,18 @@
               <li class="folder open">
                 <button type="button" class="folder-toggle" aria-expanded="true">
                   <svg class="chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                  <span class="folder-label">Bootloader, Kernel &amp; Recovery</span>
-                  <span class="folder-count">4</span>
+                  <span class="folder-label">Bootloader, Kernel &amp; ROMs</span>
+                  <span class="folder-count">8</span>
                 </button>
                 <div class="folder-outer">
                   <ul class="folder-ul">
-                    <li><a href="#x6871-recovery-project" class="explorer-link" data-note="x6871-recovery-project">X6871-Recovery-Project</a></li>
+                    <li><a href="#fenrir-rewrite" class="explorer-link" data-note="fenrir-rewrite">fenrir-rewrite</a></li>
                     <li><a href="#fenrir-x6871-a16" class="explorer-link" data-note="fenrir-x6871-a16">Fenrir-X6871-A16</a></li>
                     <li><a href="#x6871-fenrir-a15" class="explorer-link" data-note="x6871-fenrir-a15">X6871-Fenrir-A15</a></li>
+                    <li><a href="#x6871-orangefox-rust" class="explorer-link" data-note="x6871-orangefox-rust">X6871-OrangeFox-Rust</a></li>
+                    <li><a href="#x6871-cos-17-fixes" class="explorer-link" data-note="x6871-cos-17-fixes">X6871-COS-17-Fixes</a></li>
+                    <li><a href="#x6871-oneui9-fixes" class="explorer-link" data-note="x6871-oneui9-fixes">X6871-ONEUI9-Fixes</a></li>
+                    <li><a href="#x6871-hakios-staging" class="explorer-link" data-note="x6871-hakios-staging">X6871-HakiOS-Staging</a></li>
                     <li><a href="#gki-5-10-kernel-builder" class="explorer-link" data-note="gki-5-10-kernel-builder">gki-5.10-kernel-builder</a></li>
                   </ul>
                 </div>
@@ -121,29 +125,30 @@
               <li class="folder open">
                 <button type="button" class="folder-toggle" aria-expanded="true">
                   <svg class="chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                  <span class="folder-label">Firmware &amp; Flashing</span>
+                  <span class="folder-label">Flashing &amp; MTK Tools</span>
                   <span class="folder-count">3</span>
                 </button>
                 <div class="folder-outer">
                   <ul class="folder-ul">
+                    <li><a href="#penumbra" class="explorer-link" data-note="penumbra">Penumbra</a></li>
                     <li><a href="#newbies-flasher" class="explorer-link" data-note="newbies-flasher">Newbies-Flasher</a></li>
                     <li><a href="#transsion-flashable-maker" class="explorer-link" data-note="transsion-flashable-maker">Transsion-Flashable-Maker</a></li>
-                    <li><a href="#transsion-firmware-toolkit" class="explorer-link" data-note="transsion-firmware-toolkit">Transsion-Firmware-Toolkit</a></li>
                   </ul>
                 </div>
               </li>
               <li class="folder open">
                 <button type="button" class="folder-toggle" aria-expanded="true">
                   <svg class="chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                  <span class="folder-label">Mods &amp; Utilities</span>
-                  <span class="folder-count">6</span>
+                  <span class="folder-label">Mods, Apps &amp; Utilities</span>
+                  <span class="folder-count">7</span>
                 </button>
                 <div class="folder-outer">
                   <ul class="folder-ul">
+                    <li><a href="#kpatch-next-module" class="explorer-link" data-note="kpatch-next-module">KPatch-Next-Module</a></li>
                     <li><a href="#onepeek" class="explorer-link" data-note="onepeek">OnePeek</a></li>
                     <li><a href="#cloud-peek" class="explorer-link" data-note="cloud-peek">cloud-peek</a></li>
+                    <li><a href="#gofile-rust" class="explorer-link" data-note="gofile-rust">GoFile-Rust</a></li>
                     <li><a href="#ios-emoji-font" class="explorer-link" data-note="ios-emoji-font">IOS-Emoji-Font</a></li>
-                    <li><a href="#gofile-fast-link-transfer" class="explorer-link" data-note="gofile-fast-link-transfer">gofile-fast-link-transfer</a></li>
                     <li><a href="#winmemorycleaner" class="explorer-link" data-note="winmemorycleaner">WinMemoryCleaner</a></li>
                     <li><a href="#antigravity-jailbreak" class="explorer-link" data-note="antigravity-jailbreak">Antigravity-Jailbreak</a></li>
                   </ul>
@@ -164,18 +169,18 @@
             <span>Home</span>
           </nav>
           <h1 class="article-title" id="article-title">Sheikh Mehraan</h1>
-          <p class="content-meta" id="content-meta">Kashmir - 13 public repos - Updated Dec 17, 2026</p>
+          <p class="content-meta" id="content-meta">Kashmir - 18 public repos - Updated Dec 31, 2026</p>
           <ul class="tags" id="article-tags">
             <li><a class="internal tag-link" href="#home" data-tag="x6871">x6871</a></li>
             <li><a class="internal tag-link" href="#home" data-tag="mt6895">mt6895</a></li>
             <li><a class="internal tag-link" href="#home" data-tag="mediatek">mediatek</a></li>
-            <li><a class="internal tag-link" href="#home" data-tag="android">android</a></li>
+            <li><a class="internal tag-link" href="#home" data-tag="rust">rust</a></li>
             <li><a class="internal tag-link" href="#home" data-tag="littlekernel">littlekernel</a></li>
           </ul>
         </header>
 
         <article class="popover-hint" id="article-body">
-          <p class="lead-intro">I'm Sheikh Mehraan, a developer from Kashmir. Most of my time goes into MediaTek bootloaders, custom recoveries, Android kernels, Rust flashing tools, and utilities, mainly for the Infinix GT 20 Pro (X6871 / MT6895).</p>
+          <p class="lead-intro">I'm Sheikh Mehraan, a developer from Kashmir. Most of my time goes into MediaTek bootloaders, bare-metal payloads, Android ROM porting, Rust flashing tools, and utilities, mostly for the Infinix GT 20 Pro (X6871 / MT6895).</p>
 
           <div class="contact-strip">
             <a rel="me" class="contact-chip" href="https://github.com/sheikhmehraann">
@@ -197,24 +202,24 @@
           </div>
 
           <div class="filter-bar" role="tablist" aria-label="Filter repositories">
-            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All <span class="tab-count">13</span></button>
-            <button type="button" class="filter-tab" data-filter="core" role="tab" aria-selected="false">Bootloader &amp; Kernel <span class="tab-count">4</span></button>
-            <button type="button" class="filter-tab" data-filter="flashing" role="tab" aria-selected="false">Flashing &amp; OTA <span class="tab-count">3</span></button>
-            <button type="button" class="filter-tab" data-filter="mods" role="tab" aria-selected="false">Mods &amp; Tools <span class="tab-count">6</span></button>
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All <span class="tab-count">18</span></button>
+            <button type="button" class="filter-tab" data-filter="core" role="tab" aria-selected="false">Bootloader &amp; ROMs <span class="tab-count">8</span></button>
+            <button type="button" class="filter-tab" data-filter="flashing" role="tab" aria-selected="false">Flashing &amp; MTK <span class="tab-count">3</span></button>
+            <button type="button" class="filter-tab" data-filter="mods" role="tab" aria-selected="false">Mods &amp; Tools <span class="tab-count">7</span></button>
           </div>
 
           <section class="project-group" data-group="core">
-            <h2 id="bootloader-kernel-recovery">Bootloader, kernel, and recovery</h2>
+            <h2 id="bootloader-kernel-roms">Bootloader, kernel, and ROM porting</h2>
             <ul class="project-list">
               <li class="project-item">
                 <div class="project-head">
-                  <a class="internal project-name" href="#x6871-recovery-project" data-note="x6871-recovery-project">X6871-Recovery-Project</a>
+                  <a class="internal project-name" href="#fenrir-rewrite" data-note="fenrir-rewrite">fenrir-rewrite</a>
                   <span class="project-meta-right">
-                    <span class="project-lang">Shell / Makefile / C++</span>
-                    <a class="ext-link" href="https://github.com/sheikhmehraann/X6871-Recovery-Project" aria-label="X6871-Recovery-Project on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+                    <span class="project-lang">C / Python / ARM64 &amp; ARM32</span>
+                    <a class="ext-link" href="https://github.com/sheikhmehraann/fenrir-rewrite" aria-label="fenrir-rewrite on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
                   </span>
                 </div>
-                <p class="project-desc">Multi-recovery Android 16 (Linux 6.12 GKI) <code>vendor_boot</code> device tree and GitHub Actions builder for Infinix GT 20 Pro (TWRP, YARP, OrangeFox, AERA, PBRP, SHRP) with Trustonic decryption, touch, haptics, and thermal support.</p>
+                <p class="project-desc">Standalone MediaTek LittleKernel container toolkit, AArch64 and ARMv7/Thumb-2 binary patch engine, <code>vbmeta</code> wrapper, 15 ARMv8 device profiles, and bare-metal ARM64 and ARM32 (<code>kaeru</code>) payloads.</p>
               </li>
               <li class="project-item">
                 <div class="project-head">
@@ -224,7 +229,7 @@
                     <a class="ext-link" href="https://github.com/sheikhmehraann/Fenrir-X6871-A16" aria-label="Fenrir-X6871-A16 on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
                   </span>
                 </div>
-                <p class="project-desc">MediaTek LittleKernel (LK) payload injector and AVB/verified boot modification framework for the Infinix GT 20 Pro (X6871) on Android 16.</p>
+                <p class="project-desc">MediaTek LittleKernel (LK) payload injector, ASN.1 DER <code>cert2</code> override builder, and AVB/TEE Root of Trust patcher for the Infinix GT 20 Pro (X6871) on Android 16.</p>
               </li>
               <li class="project-item">
                 <div class="project-head">
@@ -234,7 +239,47 @@
                     <a class="ext-link" href="https://github.com/sheikhmehraann/X6871-Fenrir-A15" aria-label="X6871-Fenrir-A15 on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
                   </span>
                 </div>
-                <p class="project-desc">Patched LittleKernel (<code>lk</code>) and bootloader images for Infinix GT 20 Pro (X6871) on XOS 14 and XOS 15 (Android 14 and 15).</p>
+                <p class="project-desc">Patched LittleKernel (<code>lk</code>) and clean boot logo images for Infinix GT 20 Pro (X6871) on XOS 14 and XOS 15 (Android 14 and 15).</p>
+              </li>
+              <li class="project-item">
+                <div class="project-head">
+                  <a class="internal project-name" href="#x6871-orangefox-rust" data-note="x6871-orangefox-rust">X6871-OrangeFox-Rust</a>
+                  <span class="project-meta-right">
+                    <span class="project-lang">Rust</span>
+                    <a class="ext-link" href="https://github.com/sheikhmehraann/X6871-OrangeFox-Rust" aria-label="X6871-OrangeFox-Rust on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+                  </span>
+                </div>
+                <p class="project-desc">Pure-Rust rewrite of the Infinix GT 20 Pro (X6871, kernel 6.12) OrangeFox <code>fox_16.0</code> recovery tree tooling, <code>vendor_init</code> property handler, <code>mtk-plpath-utils</code>, and <code>.ko</code> patcher.</p>
+              </li>
+              <li class="project-item">
+                <div class="project-head">
+                  <a class="internal project-name" href="#x6871-cos-17-fixes" data-note="x6871-cos-17-fixes">X6871-COS-17-Fixes</a>
+                  <span class="project-meta-right">
+                    <span class="project-lang">C++ / Python / SELinux</span>
+                    <a class="ext-link" href="https://github.com/sheikhmehraann/X6871-COS-17-Fixes" aria-label="X6871-COS-17-Fixes on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+                  </span>
+                </div>
+                <p class="project-desc">Porting fixes, native AIDL HALs (charger, touch, gameopt, cryptoeng), AW8692x RichTap O-Haptics, Goodix FOD/AOD patches, and SELinux Enforcing policies for Hybrid ColorOS 17 (Android 17) on Infinix GT 20 Pro.</p>
+              </li>
+              <li class="project-item">
+                <div class="project-head">
+                  <a class="internal project-name" href="#x6871-oneui9-fixes" data-note="x6871-oneui9-fixes">X6871-ONEUI9-Fixes</a>
+                  <span class="project-meta-right">
+                    <span class="project-lang">Python / Shell / SELinux</span>
+                    <a class="ext-link" href="https://github.com/sheikhmehraann/X6871-ONEUI9-Fixes" aria-label="X6871-ONEUI9-Fixes on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+                  </span>
+                </div>
+                <p class="project-desc">Minimal boot fixes, cgroup v2 and VINTF compatibility updates, and SELinux Enforcing policy precompilation for porting OneUI 9.0 (Android 17) onto Infinix GT 20 Pro (X6871).</p>
+              </li>
+              <li class="project-item">
+                <div class="project-head">
+                  <a class="internal project-name" href="#x6871-hakios-staging" data-note="x6871-hakios-staging">X6871-HakiOS-Staging</a>
+                  <span class="project-meta-right">
+                    <span class="project-lang">C / ARM64 / Python</span>
+                    <a class="ext-link" href="https://github.com/sheikhmehraann/X6871-HakiOS-Staging" aria-label="X6871-HakiOS-Staging on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+                  </span>
+                </div>
+                <p class="project-desc">Board configuration, <code>mtkloader</code> startup code, UFS DSU overlay, and macOS GitHub Actions XNU build workflow for HakiOS on Infinix GT 20 Pro (X6871 / MT6895).</p>
               </li>
               <li class="project-item">
                 <div class="project-head">
@@ -250,8 +295,18 @@
           </section>
 
           <section class="project-group" data-group="flashing">
-            <h2 id="firmware-ota-flashing">Firmware, OTA, and flashing tools</h2>
+            <h2 id="flashing-mtk-tools">Flashing and MediaTek tools</h2>
             <ul class="project-list">
+              <li class="project-item">
+                <div class="project-head">
+                  <a class="internal project-name" href="#penumbra" data-note="penumbra">Penumbra</a>
+                  <span class="project-meta-right">
+                    <span class="project-lang">Rust</span>
+                    <a class="ext-link" href="https://github.com/sheikhmehraann/Penumbra" aria-label="Penumbra on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+                  </span>
+                </div>
+                <p class="project-desc">Rust MediaTek flash tool (<code>antumbra</code> TUI/CLI and <code>penumbra-mtk</code> library) with BROM and Preloader payloads, DA/SLA authentication, partition readback, and flashing.</p>
+              </li>
               <li class="project-item">
                 <div class="project-head">
                   <a class="internal project-name" href="#newbies-flasher" data-note="newbies-flasher">Newbies-Flasher</a>
@@ -260,7 +315,7 @@
                     <a class="ext-link" href="https://github.com/sheikhmehraann/Newbies-Flasher" aria-label="Newbies-Flasher on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
                   </span>
                 </div>
-                <p class="project-desc">Pure-Rust Android recovery flashable ZIP builder and static ARM64 <code>update-binary</code> with native <code>payload.bin</code> and sparse image decoding, dual-slot A/B flashing, multi-threaded ZSTD, and Gofile upload.</p>
+                <p class="project-desc">Pure-Rust Android recovery flashable ZIP builder and static ARM64 <code>update-binary</code> with zero-copy <code>payload.bin</code> and sparse decoding, dual-slot A/B flashing, 32-connection downloader, and GoFile upload.</p>
               </li>
               <li class="project-item">
                 <div class="project-head">
@@ -270,24 +325,24 @@
                     <a class="ext-link" href="https://github.com/sheikhmehraann/Transsion-Flashable-Maker" aria-label="Transsion-Flashable-Maker on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
                   </span>
                 </div>
-                <p class="project-desc">Pure-Rust pipeline that turns Transsion (Infinix, Tecno, itel) stock firmware dumps into dual-slot A/B recovery-flashable ZIPs with zero-copy sparse <code>super.img</code> unpacking, regional merge, ROM auditing, and Gofile upload.</p>
-              </li>
-              <li class="project-item">
-                <div class="project-head">
-                  <a class="internal project-name" href="#transsion-firmware-toolkit" data-note="transsion-firmware-toolkit">Transsion-Firmware-Toolkit</a>
-                  <span class="project-meta-right">
-                    <span class="project-lang">Python / Protobuf</span>
-                    <a class="ext-link" href="https://github.com/sheikhmehraann/Transsion-Firmware-Toolkit" aria-label="Transsion-Firmware-Toolkit on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
-                  </span>
-                </div>
-                <p class="project-desc">CLI and GitHub Actions scripts for probing, extracting, repacking (<code>.tar.zst</code>), and flashing Transsion (Infinix, Tecno, itel) OTAs.</p>
+                <p class="project-desc">Pure-Rust pipeline that turns Transsion (Infinix, Tecno, itel) stock firmware dumps into dual-slot A/B recovery-flashable ZIPs with zero-copy sparse <code>super.img</code> unpacking, regional merge, ROM audit, and GoFile upload.</p>
               </li>
             </ul>
           </section>
 
           <section class="project-group" data-group="mods">
-            <h2 id="android-mods-utilities">Mods, apps, and utilities</h2>
+            <h2 id="mods-apps-utilities">Mods, apps, and utilities</h2>
             <ul class="project-list">
+              <li class="project-item">
+                <div class="project-head">
+                  <a class="internal project-name" href="#kpatch-next-module" data-note="kpatch-next-module">KPatch-Next-Module</a>
+                  <span class="project-meta-right">
+                    <span class="project-lang">Rust / JavaScript</span>
+                    <a class="ext-link" href="https://github.com/sheikhmehraann/KPatch-Next-Module" aria-label="KPatch-Next-Module on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+                  </span>
+                </div>
+                <p class="project-desc">Standalone KernelPatch (<code>0xd09</code>) KPM loader and boot image patcher for KernelSU, rewritten as static ARM64 Rust binaries (<code>kpatch</code> and <code>kpctl</code>) with a Vite WebUI.</p>
+              </li>
               <li class="project-item">
                 <div class="project-head">
                   <a class="internal project-name" href="#onepeek" data-note="onepeek">OnePeek</a>
@@ -310,6 +365,16 @@
               </li>
               <li class="project-item">
                 <div class="project-head">
+                  <a class="internal project-name" href="#gofile-rust" data-note="gofile-rust">GoFile-Rust</a>
+                  <span class="project-meta-right">
+                    <span class="project-lang">Rust / egui</span>
+                    <a class="ext-link" href="https://github.com/sheikhmehraann/GoFile-Rust" aria-label="GoFile-Rust on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
+                  </span>
+                </div>
+                <p class="project-desc">Pure-Rust CLI and <code>eframe</code> desktop GUI for uploading local files/directories, transferring Google Drive, MediaFire, SourceForge, Dropbox, or direct URLs to GoFile, and cloning existing GoFile links.</p>
+              </li>
+              <li class="project-item">
+                <div class="project-head">
                   <a class="internal project-name" href="#ios-emoji-font" data-note="ios-emoji-font">IOS-Emoji-Font</a>
                   <span class="project-meta-right">
                     <span class="project-lang">Python / Magisk</span>
@@ -317,16 +382,6 @@
                   </span>
                 </div>
                 <p class="project-desc">Magisk, KernelSU, and APatch module replacing Android system fonts with Apple SF Pro and iOS emoji, with metric patch tools for Indian and RTL writing systems.</p>
-              </li>
-              <li class="project-item">
-                <div class="project-head">
-                  <a class="internal project-name" href="#gofile-fast-link-transfer" data-note="gofile-fast-link-transfer">gofile-fast-link-transfer</a>
-                  <span class="project-meta-right">
-                    <span class="project-lang">Python / curl</span>
-                    <a class="ext-link" href="https://github.com/sheikhmehraann/gofile-fast-link-transfer" aria-label="gofile-fast-link-transfer on GitHub" title="Open on GitHub">GitHub <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></a>
-                  </span>
-                </div>
-                <p class="project-desc">Transfers files from Google Drive, SourceForge, MediaFire, Dropbox, or direct URLs straight to GoFile using multi-connection downloads and <code>curl</code>.</p>
               </li>
               <li class="project-item">
                 <div class="project-head">
@@ -356,19 +411,19 @@
             <div class="stack-row">
               <span class="stack-key">Languages</span>
               <div class="stack-pills">
-                <code>Rust</code><code>Python</code><code>TypeScript</code><code>C</code><code>C++</code><code>ARM64 asm</code><code>Kotlin</code><code>Shell</code><code>Makefile</code><code>Batch</code><code>C#</code>
+                <code>Rust</code><code>C</code><code>C++</code><code>Python</code><code>TypeScript</code><code>Kotlin</code><code>JavaScript</code><code>ARM64 / ARM32 asm</code><code>Shell</code><code>C#</code>
               </div>
             </div>
             <div class="stack-row">
-              <span class="stack-key">Android &amp; Systems</span>
+              <span class="stack-key">Boot &amp; Kernel</span>
               <div class="stack-pills">
-                <code>LittleKernel</code><code>AVB / VBMeta</code><code>vendor_boot</code><code>GKI 5.10 / 6.12</code><code>TWRP / OrangeFox</code><code>liblp / super.img</code>
+                <code>LittleKernel</code><code>BROM / DA</code><code>AVB / VBMeta</code><code>SELinux</code><code>AIDL HALs</code><code>KernelPatch</code><code>EROFS</code><code>GKI 5.10 / 6.12</code>
               </div>
             </div>
             <div class="stack-row">
               <span class="stack-key">Tooling &amp; Web</span>
               <div class="stack-pills">
-                <code>lptools</code><code>payload.bin</code><code>AnyKernel3</code><code>Magisk / KernelSU / APatch</code><code>LSPosed</code><code>Next.js</code><code>GitHub Actions</code>
+                <code>liblp / lptools</code><code>payload.bin</code><code>OrangeFox</code><code>KernelSU / Magisk</code><code>LSPosed</code><code>Next.js</code><code>egui / ratatui</code><code>GitHub Actions</code>
               </div>
             </div>
           </div>
